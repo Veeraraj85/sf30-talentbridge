@@ -45,4 +45,19 @@ Where as object Application has a Master Detail relationship fields 'Candidate' 
 - Salesforce doesn't support native Roll-Up Summary calculations across this Lookup relationship.
 - Roll-Up Summary fields can be created on Candidate and Job Opening to summarize Application records.
 
-  
+  ## Day 4: Validation Rule and Formulas
+   - VR: Experience_Not_Negative on Candidate object
+   - VR: Job_Must_Be_Open on Application object
+   - Formula Field: Meets Experience on Application object
+  ### Lessons Learned
+  - Implementing Salesforce Validation Rules to maintain data integrity.
+  - Using ISNEW() and ISPICKVAL() in validation formulas.
+  - Creating cross-object formulas using parent relationship fields.
+  - Translating recruitment business requirements into Salesforce configurations.
+## Q: Why does the closed-job rule use ISNEW()?
+Ans: The ISNEW() function ensures the validation rule applies only when creating a new Application.
+## Q: What would go wrong without ISNEW() when a client closes a job that already has applications.
+Ans: Without ISNEW(), users could encounter validation errors when updating existing applications associated with closed jobs.
+
+ ## Day 5:???????????????????
+
