@@ -59,5 +59,40 @@ Ans: The ISNEW() function ensures the validation rule applies only when creating
 ## Q: What would go wrong without ISNEW() when a client closes a job that already has applications.
 Ans: Without ISNEW(), users could encounter validation errors when updating existing applications associated with closed jobs.
 
- ## Day 5:???????????????????
+ ## Day 5: Permission Sets and Field-Level Security
+- Created a Permission Set: '	TB Hiring Manager' and 'TB Recruiter'
+- Created new user 'Hiring manager' and assigned those permission sets.
+- Configured custom object permissions for the Hiring Manager user.
+- Granted Read, Create, and Edit permissions on required custom objects.
+- Configured Field-Level Security (FLS) to control field visibility and edit access.
+- Configured custom object tab visibility and Lightning App navigation.
+- Verified custom object accessibility by logging in as the Hiring Manager.
+
+ ### Lessons Learned
+- Understanding the difference between Profiles and Permission Sets.
+- Granting custom object access without modifying standard profiles.
+- Using Field-Level Security to restrict access to sensitive information.
+- Understanding the difference between Object Permissions, Field-Level Security, and Record-Level Sharing.
+- Managing user access using the principle of least privilege.
+## Q: If No Login link next to the user, Where to Find in the Setup page that lets administrators log in as any user and note its name.
+Ans: Navigate to Setup → Login Access Policies and enable Administrators Can Log in as Any User.
+## Q: Explain few reasons why companies prefer permission sets over creating many profiles.
+Ans: Permission Sets provide flexible, reusable access management without creating and maintaining multiple profiles.
+     Companies prefer Permission Sets because they offer:
+        1. Easy Maintenance: Reduce the complexity of managing multiple profiles.
+        2. Flexibility: Grant additional permissions based on user responsibilities.
+        3. Reusability: Assign the same Permission Set to multiple users.
+        4. Better Security: Support the principle of least privilege.
+        5. Scalability: Simplify access management as organizations grow.
+        6. Simplified Administration: Easily assign or revoke permissions without changing user profiles.
+
+## Q: What is the difference between Profiles and Permission Sets?
+Ans: Profiles define baseline user access, while Permission Sets grant additional permissions without modifying the user's profile. A user has one profile but can have multiple Permission Sets.
+##  Q: Can a Permission Set restrict access granted by a Profile?
+Ans: No. Standard Permission Sets are additive and cannot remove permissions already granted through a Profile. To restrict access, adjust the existing permissions or use supported restriction mechanisms.
+##  Q: What happens if a user has Object Read permission but no Field-Level Read access?
+Ans: The user can access the object and permitted records, but cannot view fields for which Field-Level Read access is not granted.
+##  Q: Why should we use Permission Sets instead of modifying standard Profiles?
+Ans: Permission Sets provide flexible, reusable, and manageable access control without changing the baseline permissions of users sharing the same profile.
+
 
