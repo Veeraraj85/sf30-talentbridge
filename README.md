@@ -35,6 +35,8 @@ By enabling this feature, we can maintain a history of activities associated wit
   - Application objects acts as a Junction object between 'Job Opening' and 'Candidate' 
   - A Rollup summary Field 'Applicant Count' created that counts the number of Applications.
   - Understanding relationships between Job Opening and Candidate.
+  <img width="1128" height="665" alt="image" src="https://github.com/user-attachments/assets/0a753b1e-8831-4fbf-98c9-90ffed4b7e1f" />
+
   ## Q: Why can't we create a Roll-Up Summary field on Account to count its Job Openings?
 Ans: Salesforce supports native Roll-Up Summary fields when the parent and child objects have a Master-Detail relationship.
 But Job openings has only a Lookup field 'Client' to Account by which SF doesnt allows to roll up summary logically.
