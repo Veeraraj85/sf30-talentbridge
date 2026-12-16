@@ -76,6 +76,8 @@ Ans: Without ISNEW(), users could encounter validation errors when updating exis
 - Managing user access using the principle of least privilege.
 ## Q: If No Login link next to the user, Where to Find in the Setup page that lets administrators log in as any user and note its name.
 Ans: Navigate to Setup → Login Access Policies and enable Administrators Can Log in as Any User.
+<img width="959" height="313" alt="image" src="https://github.com/user-attachments/assets/61631d4f-44ba-4d0c-8871-f2df37b0152b" />
+
 ## Q: Explain few reasons why companies prefer permission sets over creating many profiles.
 Ans: Permission Sets provide flexible, reusable access management without creating and maintaining multiple profiles.
      Companies prefer Permission Sets because they offer:
