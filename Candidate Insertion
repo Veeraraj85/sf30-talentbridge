@@ -1,4 +1,4 @@
-/*** Candidate Insertion and Application creation based on successfull candidate insertion**/
+/*** Candidate Insertion and Application creation based on successfull candidate insertion - Day 7 Apex DML reference. **/
 List<Candidate__c> people = new List<Candidate__c>{
     new Candidate__c(Name = 'Rahul Verma', Email__c = 'rahul@example.com',
                      Total_Experience__c = 2),
