@@ -1,0 +1,49 @@
+/*** Candidate Insertion and Application creation based on successfull candidate insertion**/
+List<Candidate__c> people = new List<Candidate__c>{
+    new Candidate__c(Name = 'Rahul Verma', Email__c = 'rahul@example.com',
+                     Total_Experience__c = 2),
+    new Candidate__c(Name = 'Anita Das', Email__c = 'anita@example.com',
+                     Total_Experience__c = 4),
+    new Candidate__c(Name = 'Kiran Kumar', Email__c = 'kiran@example.com',
+                     Total_Experience__c = -1)
+};
+System.debug('Candidate Tried to Insert:' + people.size()); 
+// insert people; - This will fail entire records even 1 record fails. 
+//Insert people with valid values.
+Database.SaveResult[] results = Database.insert(people, false);
+/** Allows partial success; valid records are inserted even if others fail.
+This statement performs three things:
+Attempts to insert all Candidate records.
+Allows individual records to fail without automatically rejecting successful records.
+Stores the outcome of each insertion in results.
+**/
+ System.debug('Candidates considered for Insertion:' + results.size());// counts the no of DML results returned;
+                   // SF returns one SaveResult for every record we attempted to insert.
+
+// Display list of Successfull and Errorneous records.
+Integer successCount = 0;
+Integer failureCount = 0;
+for (Integer i = 0; i < results.size(); i++) {
+    // Successfull Records..
+	if (results[i].isSuccess()) {
+        successCount++;
+        System.debug('SUCCESS: ' + people[i].Name + ' | Record ID: ' + results[i].getId());
+	// Errorneous Records..
+	} else {
+	failureCount++;
+    System.debug('FAILED: ' + people[i].Name + ' | Reason: ' + results[i].getErrors()[0].getMessage());
+	}
+}
+System.debug('Total Successful: ' + successCount);
+System.debug('Total Failed: ' + failureCount);
+
+//Create Application records for Inserted Candidates.
+Job_Opening__c job = [SELECT Id FROM Job_Opening__c WHERE Name = 'Salesforce Developer' LIMIT 1];
+List<Application__c> apps = new List<Application__c>();
+for (Candidate__c c : people) {
+    if (c.Id != null) {
+        apps.add(new Application__c(Job_Opening__c = job.Id, Candidate__c = c.Id));
+    }
+}
+insert apps;
+System.debug('Applications Created:' + apps.size() + ' applications created');    
