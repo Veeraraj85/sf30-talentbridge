@@ -99,4 +99,20 @@ Ans: The user can access the object and permitted records, but cannot view field
 ##  Q: Why should we use Permission Sets instead of modifying standard Profiles?
 Ans: Permission Sets provide flexible, reusable, and manageable access control without changing the baseline permissions of users sharing the same profile.
 
+ ## Day 6: Flow on Application - Create Task - Activate and Test
+ - Created a Flow on Application when Stage equals Interview.
+- Created new resource 'Interview_Due_Date'
+- Configured New Element 'Create Interview Task' setting the Field values.
+- Executed Test Scenarios.
+Test Result:
+<img width="596" height="170" alt="image" src="https://github.com/user-attachments/assets/e0323911-abeb-4552-b62f-0ca889ce3394" />
+## Q:Use the Flow’s Debug button on Arjun’s application (Stage: Applied). Read the output and explain in one line why no task was created?
+Ans: No Task was created because Arjun's Application is in the Applied stage, which does not meet the Flow's entry condition of Stage = Interview.
+## Lesson learned.
+- The Debug feature helps identify:
+- Whether entry conditions were satisfied.
+- Which Flow elements executed.
+- Which values were used.
+- Where execution failed.
 
+## Day 7: ???
