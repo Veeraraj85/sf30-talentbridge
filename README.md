@@ -115,4 +115,15 @@ Ans: No Task was created because Arjun's Application is in the Applied stage, wh
 - Which values were used.
 - Where execution failed.
 
-## Day 7: ???
+## Day 7: Apex/Anonymous code to Insert Candidate records and Application creation based on successfull candidate insertion.
+- Code reference in sf30-talentbridge /Candidate Insertion
+- Understood how to insert Full & Partial records with 'INSERT' AND Database.insert(.., false) -> people => new List<Candidate__c>
+- Analyzed the Debug of the Apex execution.
+## Lesson learned.
+ - Issue: Apex DML insertion failed because a record violated an existing validation rule.
+ - Root Cause: With INSERT Standard DML uses all-or-none behavior, causing the entire insertion to fail, even 1 record is failed.
+ - Resolution: Implemented Database.insert(records, false) allows partial success, inserting valid records while capturing errors      for invalid records.
+
+## Day 8: Duplicate Candidates
+
+
