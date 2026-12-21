@@ -1,4 +1,4 @@
-# sf30-talentbridge
+<img width="1268" height="146" alt="image" src="https://github.com/user-attachments/assets/ca9ae864-a4a1-4253-b1e1-b296d6ad495c" /># sf30-talentbridge
 sf30-talentbridge for 30 Days Challenge
 Need to add a line every day, and real code.
 from Week 4. Recruiters can then see your work, not just your posts
@@ -117,6 +117,7 @@ Ans: No Task was created because Arjun's Application is in the Applied stage, wh
 
 ## Day 7: Apex/Anonymous code to Insert Candidate records and Application creation based on successfull candidate insertion.
 - Code reference in sf30-talentbridge /Candidate Insertion
+- SF Apex Class reference: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZbqQ5YAJ
 - Understood how to insert Full & Partial records with 'INSERT' AND Database.insert(.., false) -> people => new List<Candidate__c>
 - Analyzed the Debug of the Apex execution.
 ## Lesson learned.
@@ -124,6 +125,28 @@ Ans: No Task was created because Arjun's Application is in the Applied stage, wh
  - Root Cause: With INSERT Standard DML uses all-or-none behavior, causing the entire insertion to fail, even 1 record is failed.
  - Resolution: Implemented Database.insert(records, false) allows partial success, inserting valid records while capturing errors      for invalid records.
 
-## Day 8: Duplicate Candidates
+## Day 8: Duplicate Candidates - Apex with Collections (LIST, SET and MAP).
+<img width="884" height="76" alt="image" src="https://github.com/user-attachments/assets/044501dd-0c81-4dba-bc4e-363fd142ebb8" />
+## Lesson learned.
+- How collections is used to handle duplicate values.
+- Used a List to process Contact records.
+- Used a Set to understand unique email values.
+- Used a Map to group or retrieve Contacts based on email addresses.
+- Explored duplicate email identification using Apex.
+- Understood how collections simplify record processing.
+## Q: Why do we use toLowerCase() and trim()?
+Ans: Used toLowerCase() to make sure case difference don't affect the duplicate detection.
+## Q why does duplicateEmails return a Set, not a List?
+Ans: A Set stores only unique values, helps automatically preventing duplicates by which our need of each duplicate email address stored only once is fullfilled. Set also supports efficient membership checks using contains().
+Where as List allows duplicates, So it is not apt here.
+
+## Day 9: Queries and Query Categories.
+SOQL is primarily for retrieving structured records.
+<img width="959" height="277" alt="image" src="https://github.com/user-attachments/assets/177419ce-6883-455f-80f6-21ab9d4a13e2" />
+
+SOSL is useful for searching text across multiple Salesforce objects.
+<img width="865" height="241" alt="image" src="https://github.com/user-attachments/assets/aa0ff2e0-07dc-47db-8dcc-bf029255134a" />
+NOTE: These are practical SOSL features and patterns, not official distinct query types. Static and dynamic Apex examples run in Apex, not in the SOQL Query Editor.
+For details refer: https://github.com/Veeraraj85/sf30-talentbridge/blob/main/SF%20Queries%20-%20With%20Examples.xlsx
 
 
