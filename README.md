@@ -148,5 +148,37 @@ SOSL is useful for searching text across multiple Salesforce objects.
 <img width="865" height="241" alt="image" src="https://github.com/user-attachments/assets/aa0ff2e0-07dc-47db-8dcc-bf029255134a" />
 NOTE: These are practical SOSL features and patterns, not official distinct query types. Static and dynamic Apex examples run in Apex, not in the SOQL Query Editor.
 For details refer: https://github.com/Veeraraj85/sf30-talentbridge/blob/main/SF%20Queries%20-%20With%20Examples.xlsx
-
-
+## CHILD-TO-PARENT QUERY
+Ex1:
+SELECT Name, Client__r.Name FROM Job_Opening__c WHERE Status__c = 'Open' AND Applicant_Count__c = 0
+ -> Here Field Client is a LKP field to Account.
+Ex2:
+SELECT Name, Candidate__r.Name, Job_Opening__r.Name, Job_Opening__r.Client__r.Name FROM Application__c WHERE Stage__c = 'Interview'
+-> Here Field Candidate is a MDR to Candidate.
+-> Here Field Job Opening is a MDR  to Job Opening.
+## PARENT-TO-CHILD QUERY
+Ex1:
+SELECT Name, (SELECT Name, Stage__c, Candidate__r.Name FROM Applications__r) FROM Job_Opening__c
+Ex2:
+SELECT Name, (SELECT Name, Stage__c, Candidate__r.Name FROM Applications__r) FROM Job_Opening__c
+## Aggregate Result
+for (AggregateResult row : [SELECT Stage__c, COUNT(Id) total FROM Application__c GROUP BY Stage__c])
+{
+    System.debug(row.get('Stage__c') + ': ' + row.get('total'));
+}
+## Q: Write a query with a bind variable: declare Decimal minYears = 2; and find candidates with Total_Experience__c >= :minYears. Why are bind variables safer than building the query as a string?
+Ans: Decimal minYears = 2;
+List<Candidate__c> candidates = [
+    SELECT Id, Name, Total_Experience__c
+    FROM Candidate__c
+    WHERE Total_Experience__c >= :minYears
+];
+for(Candidate__c c: candidates){
+System.debug('Name:'+c.Name);
+System.debug('Exp:'+c.Total_Experience__c);
+}
+Bind varialbles:
+-Prevents SOQL Injection: Bind variables safely handle values without treating them as executable SOQL syntax.
+-Improves Readability: Queries are cleaner and easier to maintain.
+-Avoids String Concatenation: No need to manually construct query strings.
+-Handles Data Types: Salesforce automatically handles supported Apex variable types.
