@@ -182,3 +182,5 @@ Bind varialbles:
 -Improves Readability: Queries are cleaner and easier to maintain.
 -Avoids String Concatenation: No need to manually construct query strings.
 -Handles Data Types: Salesforce automatically handles supported Apex variable types.
+
+## Day 10: Queries and Query Categories.
