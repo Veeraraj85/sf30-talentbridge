@@ -1,4 +1,4 @@
-<img width="1268" height="146" alt="image" src="https://github.com/user-attachments/assets/ca9ae864-a4a1-4253-b1e1-b296d6ad495c" /># sf30-talentbridge
+sf30-talentbridge
 sf30-talentbridge for 30 Days Challenge
 Need to add a line every day, and real code.
 from Week 4. Recruiters can then see your work, not just your posts
