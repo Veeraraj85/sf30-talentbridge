@@ -127,6 +127,7 @@ Ans: No Task was created because Arjun's Application is in the Applied stage, wh
 
 ## Day 8: Duplicate Candidates - Apex with Collections (LIST, SET and MAP).
 <img width="884" height="76" alt="image" src="https://github.com/user-attachments/assets/044501dd-0c81-4dba-bc4e-363fd142ebb8" />
+
 ## Lesson learned.
 - How collections is used to handle duplicate values.
 - Used a List to process Contact records.
@@ -134,10 +135,6 @@ Ans: No Task was created because Arjun's Application is in the Applied stage, wh
 - Used a Map to group or retrieve Contacts based on email addresses.
 - Explored duplicate email identification using Apex.
 - Understood how collections simplify record processing.
-  ## Lesson learned in day 6.
- - Issue: Apex DML insertion failed because a record violated an existing validation rule.
- - Root Cause: With INSERT Standard DML uses all-or-none behavior, causing the entire insertion to fail, even 1 record is failed.
- - Resolution: Implemented Database.insert(records, false) allows partial success, inserting valid records while capturing errors      for invalid records.
 ## Q: Why do we use toLowerCase() and trim()?
 Ans: Used toLowerCase() to make sure case difference don't affect the duplicate detection.
 ## Q why does duplicateEmails return a Set, not a List?
