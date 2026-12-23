@@ -168,17 +168,11 @@ for (AggregateResult row : [SELECT Stage__c, COUNT(Id) total FROM Application__c
     System.debug(row.get('Stage__c') + ': ' + row.get('total'));
 }
 ## Q: Write a query with a bind variable: declare Decimal minYears = 2; and find candidates with Total_Experience__c >= :minYears. Why are bind variables safer than building the query as a string?
-Ans: Decimal minYears = 2;
-List<Candidate__c> candidates = [
-    SELECT Id, Name, Total_Experience__c
-    FROM Candidate__c
-    WHERE Total_Experience__c >= :minYears
-];
-for(Candidate__c c: candidates){
-System.debug('Name:'+c.Name);
-System.debug('Exp:'+c.Total_Experience__c);
-}
-Bind varialbles:
+Ans: 
+<img width="362" height="141" alt="image" src="https://github.com/user-attachments/assets/afa86db4-dc71-48c5-aa93-b165e4915ac8" />
+
+
+**Bind varialbles:**
 -Prevents SOQL Injection: Bind variables safely handle values without treating them as executable SOQL syntax.
 -Improves Readability: Queries are cleaner and easier to maintain.
 -Avoids String Concatenation: No need to manually construct query strings.
