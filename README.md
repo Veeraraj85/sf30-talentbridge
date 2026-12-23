@@ -172,10 +172,10 @@ Ans:
 
 <img width="362" height="141" alt="image" src="https://github.com/user-attachments/assets/afa86db4-dc71-48c5-aa93-b165e4915ac8" />
 
-**Bind varialbles:**
--Prevents SOQL Injection: Bind variables safely handle values without treating them as executable SOQL syntax.
--Improves Readability: Queries are cleaner and easier to maintain.
--Avoids String Concatenation: No need to manually construct query strings.
--Handles Data Types: Salesforce automatically handles supported Apex variable types.
+## Lesson learned - Bind varialbles:
+- Prevents SOQL Injection: Bind variables safely handle values without treating them as executable SOQL syntax.
+- Improves Readability: Queries are cleaner and easier to maintain.
+- Avoids String Concatenation: No need to manually construct query strings.
+- Handles Data Types: Salesforce automatically handles supported Apex variable types.
 
 ## Day 10: Queries and Query Categories.
