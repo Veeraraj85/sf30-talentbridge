@@ -185,3 +185,7 @@ Ans:
 - Conditional/Ternary operator is a shorter way of writing an if-else statement when you need to choose between two values.
 - How to use Bind variables in SOQL
 - Understanding return in void methods
+
+TRIGGERS
+<img width="579" height="413" alt="image" src="https://github.com/user-attachments/assets/05cf4158-e625-4568-96cf-18aba1539b1d" />
+
