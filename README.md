@@ -179,3 +179,9 @@ Ans:
 - Handles Data Types: Salesforce automatically handles supported Apex variable types.
 
 ## Day 10: Queries and Query Categories.
+- Making Email as External ID in candidate object, used in Database.upsert(sheet, Candidate__c.Email__c, false); to Upsert by checking on Email field as External Id (Unique).
+## Lesson learned
+- Conditional Operator -> condition ? valueIfTrue : valueIfFalse;
+- Conditional/Ternary operator is a shorter way of writing an if-else statement when you need to choose between two values.
+- How to use Bind variables in SOQL
+- Understanding return in void methods
