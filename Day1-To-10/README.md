@@ -178,7 +178,7 @@ Ans:
 - Avoids String Concatenation: No need to manually construct query strings.
 - Handles Data Types: Salesforce automatically handles supported Apex variable types.
 
-## Day 10: Queries and Query Categories.
+## Day 10: UPSERT with External ID field and Ternary Operator.
 - Making Email as External ID in candidate object, used in Database.upsert(sheet, Candidate__c.Email__c, false); to Upsert by checking on Email field as External Id (Unique).
 ## Lesson learned
 - Conditional Operator -> condition ? valueIfTrue : valueIfFalse;
