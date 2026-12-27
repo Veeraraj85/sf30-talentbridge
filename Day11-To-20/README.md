@@ -25,7 +25,7 @@ Set + Map = Organize and process related records efficiently.
 
 ---
 ## Day 12:Trigger and TriggerHandlerClass.
-Trigger Events and action:
+**Trigger Events and action:**
 <img width="1158" height="826" alt="image" src="https://github.com/user-attachments/assets/0525487c-3d7b-4bf7-8358-5728b978ed6d" />
 Trigger Event: Determines when the trigger executes.
 Trigger Action: Determines what your Apex code does when the trigger executes.
@@ -50,7 +50,6 @@ Ans: Salesforce only provides after undelete because the record is restored befo
 ## Q: Why does the trigger hold no logic itself, only calls to the handlerclass?
 Ans:Salesforce does not prohibit writing business logic directly inside a trigger. Using a handler class is a software design best practice. The trigger and handler execute within the same transaction.
 In a Trigger Handler Framework, we typically keep the trigger lightweight and move the business logic into a separate Apex handler class due to 
-Reason	Explanation
 1. Separation of Concerns	- Trigger identifies WHEN to execute; handler determines WHAT to execute.
 2. Code Reusability	- Handler methods can be called from other Apex classes, Batch Apex, or other processes when appropriately designed.
 3. Easier Maintenance	- Business logic changes can be made in the handler without modifying the trigger.
