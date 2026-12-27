@@ -25,3 +25,10 @@ Use Set + Map when you need to:
  - Reuse the same Map across multiple loops.
 Relationship Query = Retrieve related information.
 Set + Map = Organize and process related records efficiently.
+
+---
+## Day 12:Trigger and TriggerHandlerClass.
+Trigger Events and action:
+<img width="1158" height="826" alt="image" src="https://github.com/user-attachments/assets/0525487c-3d7b-4bf7-8358-5728b978ed6d" />
+
+
