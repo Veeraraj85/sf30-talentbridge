@@ -1,7 +1,11 @@
-sf30-talentbridge
-sf30-talentbridge for 30 Days Challenge
-Need to add a line every day, and real code.
-from Week 4. Recruiters can then see your work, not just your posts
+sf30-talentbridge for 30 Days Challenge. Need to add a line every day, and real code.
+## Day 1-To-10 Covered:
+- Account , Custom Object creation.
+- Object Relationship, Validation Rules, Formulas.
+- Profiles, Permission Sets, FLS, Flows.
+- Apex/Anonymous code, Handle Duplicate Candidates - Apex with Collections.
+- Queries and Query Categories and UPSERT with External ID field and Ternary Operator
+----
 ## Day 1: Salesforce Account Creation
 Created Salesforce account and created 2 Accounts named 'Nimbus Software' and 'Orbit Fintech' 
 ### Lesson learned: 
@@ -12,7 +16,7 @@ Created Salesforce account and created 2 Accounts named 'Nimbus Software' and 'O
   . Big Object Storage: 10,00,000
 ## Q: Why might a recruitment agency care about storage?
 Ans: A recruitment agency needs to manage storage because it handles large volumes of candidate records, resumes, job applications, and supporting documents. Proper storage management helps avoid Salesforce storage limits, control costs, and maintain efficient recruitment operations.
-
+-----
 ## Day 2: Custom Object Creation
   Created a Custom Object 'Job_Opening__c'
   ### Fields Created
@@ -26,7 +30,7 @@ Ans: A recruitment agency needs to manage storage because it handles large volum
  ## Q: Why did we tick Allow Activities?
 Ans: It is to allow users to create and track Tasks, Events and Activity History associated with individual Job Opening records which helps recruiters manage their daily activities, such as following up with hiring managers, scheduling meetings, and tracking recruitment-related tasks.
 By enabling this feature, we can maintain a history of activities associated with each Job Opening.
-
+----
 ## Day 3: Object Relationships
   Created 2 new custom objects 
   - Candidate
@@ -46,7 +50,7 @@ Where as object Application has a Master Detail relationship fields 'Candidate' 
 - Application has Master-Detail relationships with Candidate and Job Opening
 - Salesforce doesn't support native Roll-Up Summary calculations across this Lookup relationship.
 - Roll-Up Summary fields can be created on Candidate and Job Opening to summarize Application records.
-
+-----
   ## Day 4: Validation Rule and Formulas
    - VR: Experience_Not_Negative on Candidate object
    - VR: Job_Must_Be_Open on Application object
@@ -60,7 +64,7 @@ Where as object Application has a Master Detail relationship fields 'Candidate' 
 Ans: The ISNEW() function ensures the validation rule applies only when creating a new Application.
 ## Q: What would go wrong without ISNEW() when a client closes a job that already has applications.
 Ans: Without ISNEW(), users could encounter validation errors when updating existing applications associated with closed jobs.
-
+-----
  ## Day 5: Permission Sets and Field-Level Security
 - Created a Permission Set: '	TB Hiring Manager' and 'TB Recruiter'
 - Created new user 'Hiring manager' and assigned those permission sets.
@@ -98,7 +102,7 @@ Ans: No. Standard Permission Sets are additive and cannot remove permissions alr
 Ans: The user can access the object and permitted records, but cannot view fields for which Field-Level Read access is not granted.
 ##  Q: Why should we use Permission Sets instead of modifying standard Profiles?
 Ans: Permission Sets provide flexible, reusable, and manageable access control without changing the baseline permissions of users sharing the same profile.
-
+----
  ## Day 6: Flow on Application - Create Task - Activate and Test
  - Created a Flow on Application when Stage equals Interview.
 - Created new resource 'Interview_Due_Date'
@@ -114,7 +118,7 @@ Ans: No Task was created because Arjun's Application is in the Applied stage, wh
 - Which Flow elements executed.
 - Which values were used.
 - Where execution failed.
-
+----
 ## Day 7: Apex/Anonymous code to Insert Candidate records and Application creation based on successfull candidate insertion.
 - Code reference in sf30-talentbridge /Candidate Insertion
 - SF Apex Class reference: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZbqQ5YAJ
@@ -124,7 +128,7 @@ Ans: No Task was created because Arjun's Application is in the Applied stage, wh
  - Issue: Apex DML insertion failed because a record violated an existing validation rule.
  - Root Cause: With INSERT Standard DML uses all-or-none behavior, causing the entire insertion to fail, even 1 record is failed.
  - Resolution: Implemented Database.insert(records, false) allows partial success, inserting valid records while capturing errors      for invalid records.
-
+----
 ## Day 8: Duplicate Candidates - Apex with Collections (LIST, SET and MAP).
 <img width="884" height="76" alt="image" src="https://github.com/user-attachments/assets/044501dd-0c81-4dba-bc4e-363fd142ebb8" />
 
@@ -140,7 +144,7 @@ Ans: Used toLowerCase() to make sure case difference don't affect the duplicate 
 ## Q why does duplicateEmails return a Set, not a List?
 Ans: A Set stores only unique values, helps automatically preventing duplicates by which our need of each duplicate email address stored only once is fullfilled. Set also supports efficient membership checks using contains().
 Where as List allows duplicates, So it is not apt here.
-
+----
 ## Day 9: Queries and Query Categories.
 SOQL is primarily for retrieving structured records.
 <img width="959" height="277" alt="image" src="https://github.com/user-attachments/assets/177419ce-6883-455f-80f6-21ab9d4a13e2" />
@@ -177,7 +181,7 @@ Ans:
 - Improves Readability: Queries are cleaner and easier to maintain.
 - Avoids String Concatenation: No need to manually construct query strings.
 - Handles Data Types: Salesforce automatically handles supported Apex variable types.
-
+----
 ## Day 10: UPSERT with External ID field and Ternary Operator.
 - Making Email as External ID in candidate object, used in Database.upsert(sheet, Candidate__c.Email__c, false); to Upsert by checking on Email field as External Id (Unique).
 ## Lesson learned
