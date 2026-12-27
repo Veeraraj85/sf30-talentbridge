@@ -8,7 +8,7 @@ sf30-talentbridge for 30 Days Challenge. Need to add a line every day, and real 
 ----
 ## Day 1: Salesforce Account Creation
 Created Salesforce account and created 2 Accounts named 'Nimbus Software' and 'Orbit Fintech' 
-### Lesson learned: 
+# Lesson learned: 
 - Creating Account records with Phone number and websites
 - Data storage of the org can be found from Setup->Storage Usage.
   . Data Storage: 5 MB
@@ -19,11 +19,11 @@ Ans: A recruitment agency needs to manage storage because it handles large volum
 -----
 ## Day 2: Custom Object Creation
   Created a Custom Object 'Job_Opening__c'
-  ### Fields Created
+  # Fields Created
   -Client (Lookup to Account)
   - Status (Picklist)
   - Min Experience (Number)
-  ### Lessons Learned
+  # Lessons Learned
   - Created three Job Opening records.
   - Created the "Open Jobs" list view.
   - Understood the purpose of Allow Activities.
@@ -35,7 +35,7 @@ By enabling this feature, we can maintain a history of activities associated wit
   Created 2 new custom objects 
   - Candidate
   - Application
-  ### Lessons Learned
+  # Lessons Learned
   - Application objects acts as a Junction object between 'Job Opening' and 'Candidate' 
   - A Rollup summary Field 'Applicant Count' created that counts the number of Applications.
   - Understanding relationships between Job Opening and Candidate.
@@ -55,7 +55,7 @@ Where as object Application has a Master Detail relationship fields 'Candidate' 
    - VR: Experience_Not_Negative on Candidate object
    - VR: Job_Must_Be_Open on Application object
    - Formula Field: Meets Experience on Application object
-  ### Lessons Learned
+  # Lessons Learned
   - Implementing Salesforce Validation Rules to maintain data integrity.
   - Using ISNEW() and ISPICKVAL() in validation formulas.
   - Creating cross-object formulas using parent relationship fields.
@@ -74,7 +74,7 @@ Ans: Without ISNEW(), users could encounter validation errors when updating exis
 - Configured custom object tab visibility and Lightning App navigation.
 - Verified custom object accessibility by logging in as the Hiring Manager.
 
- ### Lessons Learned
+ # Lessons Learned
 - Understanding the difference between Profiles and Permission Sets.
 - Granting custom object access without modifying standard profiles.
 - Using Field-Level Security to restrict access to sensitive information.
@@ -112,7 +112,7 @@ Test Result:
 <img width="596" height="170" alt="image" src="https://github.com/user-attachments/assets/e0323911-abeb-4552-b62f-0ca889ce3394" />
 ## Q:Use the Flow’s Debug button on Arjun’s application (Stage: Applied). Read the output and explain in one line why no task was created?
 Ans: No Task was created because Arjun's Application is in the Applied stage, which does not meet the Flow's entry condition of Stage = Interview.
-## Lesson learned.
+# Lesson learned.
 - The Debug feature helps identify:
 - Whether entry conditions were satisfied.
 - Which Flow elements executed.
@@ -124,7 +124,7 @@ Ans: No Task was created because Arjun's Application is in the Applied stage, wh
 - SF Apex Class reference: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZbqQ5YAJ
 - Understood how to insert Full & Partial records with 'INSERT' AND Database.insert(.., false) -> people => new List<Candidate__c>
 - Analyzed the Debug of the Apex execution.
-## Lesson learned.
+# Lesson learned.
  - Issue: Apex DML insertion failed because a record violated an existing validation rule.
  - Root Cause: With INSERT Standard DML uses all-or-none behavior, causing the entire insertion to fail, even 1 record is failed.
  - Resolution: Implemented Database.insert(records, false) allows partial success, inserting valid records while capturing errors      for invalid records.
@@ -132,7 +132,7 @@ Ans: No Task was created because Arjun's Application is in the Applied stage, wh
 ## Day 8: Duplicate Candidates - Apex with Collections (LIST, SET and MAP).
 <img width="884" height="76" alt="image" src="https://github.com/user-attachments/assets/044501dd-0c81-4dba-bc4e-363fd142ebb8" />
 
-## Lesson learned.
+# Lesson learned.
 - How collections is used to handle duplicate values.
 - Used a List to process Contact records.
 - Used a Set to understand unique email values.
@@ -153,20 +153,20 @@ SOSL is useful for searching text across multiple Salesforce objects.
 <img width="865" height="241" alt="image" src="https://github.com/user-attachments/assets/aa0ff2e0-07dc-47db-8dcc-bf029255134a" />
 NOTE: These are practical SOSL features and patterns, not official distinct query types. Static and dynamic Apex examples run in Apex, not in the SOQL Query Editor.
 For details refer: https://github.com/Veeraraj85/sf30-talentbridge/blob/main/SF%20Queries%20-%20With%20Examples.xlsx
-## CHILD-TO-PARENT QUERY
+# CHILD-TO-PARENT QUERY
 Ex1:
-SELECT Name, Client__r.Name FROM Job_Opening__c WHERE Status__c = 'Open' AND Applicant_Count__c = 0
+> SELECT Name, Client__r.Name FROM Job_Opening__c WHERE Status__c = 'Open' AND Applicant_Count__c = 0
  -> Here Field Client is a LKP field to Account.
 Ex2:
 SELECT Name, Candidate__r.Name, Job_Opening__r.Name, Job_Opening__r.Client__r.Name FROM Application__c WHERE Stage__c = 'Interview'
 -> Here Field Candidate is a MDR to Candidate.
 -> Here Field Job Opening is a MDR  to Job Opening.
-## PARENT-TO-CHILD QUERY
+# PARENT-TO-CHILD QUERY
 Ex1:
 SELECT Name, (SELECT Name, Stage__c, Candidate__r.Name FROM Applications__r) FROM Job_Opening__c
 Ex2:
 SELECT Name, (SELECT Name, Stage__c, Candidate__r.Name FROM Applications__r) FROM Job_Opening__c
-## Aggregate Result
+# Aggregate Result
 for (AggregateResult row : [SELECT Stage__c, COUNT(Id) total FROM Application__c GROUP BY Stage__c])
 {
     System.debug(row.get('Stage__c') + ': ' + row.get('total'));
@@ -176,7 +176,7 @@ Ans:
 
 <img width="362" height="141" alt="image" src="https://github.com/user-attachments/assets/afa86db4-dc71-48c5-aa93-b165e4915ac8" />
 
-## Lesson learned - Bind varialbles:
+# Lesson learned - Bind varialbles:
 - Prevents SOQL Injection: Bind variables safely handle values without treating them as executable SOQL syntax.
 - Improves Readability: Queries are cleaner and easier to maintain.
 - Avoids String Concatenation: No need to manually construct query strings.
@@ -184,7 +184,7 @@ Ans:
 ----
 ## Day 10: UPSERT with External ID field and Ternary Operator.
 - Making Email as External ID in candidate object, used in Database.upsert(sheet, Candidate__c.Email__c, false); to Upsert by checking on Email field as External Id (Unique).
-## Lesson learned
+# Lesson learned
 - Conditional Operator -> condition ? valueIfTrue : valueIfFalse;
 - Conditional/Ternary operator is a shorter way of writing an if-else statement when you need to choose between two values.
 - How to use Bind variables in SOQL
