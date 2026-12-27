@@ -155,7 +155,7 @@ NOTE: These are practical SOSL features and patterns, not official distinct quer
 For details refer: https://github.com/Veeraraj85/sf30-talentbridge/blob/main/SF%20Queries%20-%20With%20Examples.xlsx
 # CHILD-TO-PARENT QUERY
 Ex1:
-> SELECT Name, Client__r.Name FROM Job_Opening__c WHERE Status__c = 'Open' AND Applicant_Count__c = 0
+ SELECT Name, Client__r.Name FROM Job_Opening__c WHERE Status__c = 'Open' AND Applicant_Count__c = 0
  -> Here Field Client is a LKP field to Account.
 Ex2:
 SELECT Name, Candidate__r.Name, Job_Opening__r.Name, Job_Opening__r.Client__r.Name FROM Application__c WHERE Stage__c = 'Interview'
