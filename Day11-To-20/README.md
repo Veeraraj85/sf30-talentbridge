@@ -45,10 +45,10 @@ NOTE:
 ✅ Update supports Before and After.
 ✅ Delete supports Before and After.
 ✅ Undelete supports After only.
-##Q: Why no Before Undelete?
+## Q: Why no Before Undelete?
 Ans: Salesforce only provides after undelete because the record is restored before the undelete trigger executes
-##Q: Why does the trigger hold no logic itself, only calls to the handlerclass?
-Ans:Salesforce does not prohibit writing business logic directly inside a trigger. Using a handler class is a software design best practice.
+## Q: Why does the trigger hold no logic itself, only calls to the handlerclass?
+Ans:Salesforce does not prohibit writing business logic directly inside a trigger. Using a handler class is a software design best practice. The trigger and handler execute within the same transaction.
 In a Trigger Handler Framework, we typically keep the trigger lightweight and move the business logic into a separate Apex handler class due to 
 Reason	Explanation
 1. Separation of Concerns	- Trigger identifies WHEN to execute; handler determines WHAT to execute.
@@ -59,3 +59,8 @@ Reason	Explanation
 6. Scalability	 - Multiple business requirements can be organized into separate handler methods.
 7. Recursion Control	- A handler framework can centrally manage repeated execution and prevent unwanted recursion.
 8. Bulk Processing	- Handlers can organize bulk-safe logic for processing multiple records efficiently.
+
+Three principles to remember on Triggers:
+1. Trigger -> WHEN should the logic execute?
+2. Handler Class -> WHAT business logic should execute?
+3. Service Class (Optional) -> HOW should reusable business operations be performed?
