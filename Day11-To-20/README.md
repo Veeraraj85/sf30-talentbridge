@@ -1,12 +1,9 @@
 sf30-talentbridge for 30 Days Challenge.
 ----
 ## Day 11-To-20 Covered:
-- Governor Limits
+- Governor Limits and Bulkification
+- Trigger and Trigger Handler Framework
 ----
-## Salesforce Governor Limits
-- TBU
-
----
 ## Day 11:Governor Limits & Bulkification
 - Learnt Best practice how to make bulification without placing SOQL & DML operations within For Loops.
 - Why SOQL and DML should be kept outside loops.
@@ -45,6 +42,9 @@ NOTE:
 ✅ Update supports Before and After.
 ✅ Delete supports Before and After.
 ✅ Undelete supports After only.
+## Q: Can we write multiple Triggers on an Object?
+Ans: Salesforce allows multiple triggers on the same object. However, when multiple triggers exist for the same object and event, Salesforce does not guarantee their execution order.You cannot rely on which trigger executes first.
+Therefore, a common Salesforce best practice is One Trigger Per Object + One Handler Framework which helps developers control the sequence of business operations.
 ## Q: Why no Before Undelete?
 Ans: Salesforce only provides after undelete because the record is restored before the undelete trigger executes
 ## Q: Why does the trigger hold no logic itself, only calls to the handlerclass?
