@@ -63,3 +63,44 @@ In a Trigger Handler Framework, we typically keep the trigger lightweight and mo
 1. Trigger -> WHEN should the logic execute?
 2. Handler Class -> WHAT business logic should execute?
 3. Service Class (Optional) -> HOW should reusable business operations be performed?
+
+---
+## Day 13:TEST Classes
+An Apex Test Class is used to verify that Apex code works correctly, produces expected results, and doesn't break existing functionality when changes are introduced.
+Apex Test Classes are not just for achieving 75% code coverage. Their primary purpose is to validate business logic, prevent regression issues, and ensure reliable Salesforce deployments.
+1. Validate Apex Code
+. Verify that Apex classes, triggers, and methods work as expected.
+. Check whether business logic produces correct results.
+. Identify errors before deploying code to production.
+2. Meet Salesforce Code Coverage Requirements
+. Salesforce requires at least 75% overall Apex code coverage for production deployments.
+. All Apex triggers must have some test coverage.
+. Test classes help meet these requirements by executing Apex code during testing.
+Important: 75% coverage alone doesn't guarantee that the code works correctly.
+3. Prevent Regression Issues
+. Ensure new code changes don't break existing functionality.
+. Detect unexpected behavior after modifying Apex classes or triggers.
+. Support safer Salesforce releases.
+4. Test Positive and Negative Scenarios
+. Positive Testing: Verify that code works with valid inputs.
+. Negative Testing: Verify that code handles invalid inputs correctly.
+. Bulk Testing: Verify that code handles multiple records efficiently.
+5. Test Without Affecting Actual Data
+. Test classes generally create their own test records.
+. Salesforce rolls back test data changes after execution.
+. This prevents test execution from permanently modifying business records.
+6. Validate Governor Limit Handling
+. Test classes help identify issues related to Salesforce governor limits.
+. Test.startTest() and Test.stopTest() provide a separate set of governor limits for the code being tested.
+. Help verify bulk-processing behavior.
+
+*Key Apex Test Class Components*
+@isTest	-> Identifies a test class or test method.
+@testSetup	-> Creates reusable test data for test methods.
+Test.startTest()	-> Starts a fresh governor-limit context.
+Test.stopTest()	-> Ends that context and executes queued asynchronous work.
+System.assertEquals()	-> Compares actual and expected results.
+System.assert()	-> Verifies whether a condition is true.
+SeeAllData=false	-> Keeps tests isolated from existing organization data by default.
+
+
