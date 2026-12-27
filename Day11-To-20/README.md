@@ -59,7 +59,8 @@ Reason	Explanation
 6. Scalability	 - Multiple business requirements can be organized into separate handler methods.
 7. Recursion Control	- A handler framework can centrally manage repeated execution and prevent unwanted recursion.
 8. Bulk Processing	- Handlers can organize bulk-safe logic for processing multiple records efficiently.
-* Three principles to remember on Triggers: *
+
+<ins>Three principles to remember on Triggers:</ins>
 1. Trigger -> WHEN should the logic execute?
 2. Handler Class -> WHAT business logic should execute?
 3. Service Class (Optional) -> HOW should reusable business operations be performed?
