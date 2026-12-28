@@ -181,6 +181,43 @@ Ans:
 
 ---
 ## Day 17: Client updating the settings (Custom metadata)
+Custom metadata types enable you to create your own setup objects whose records are metadata rather than data. These are typically used to define application configurations that need to be migrated from one environment to another, or packaged and installed.
+Example case: When a client wants to limit how many active applications one candidate can have and not sure the right number.
+Number can be changed dynamically as per the need. Most of the case if the Number is declared in scratch of the application, every time client needs to depend on developer to update but the client wants to feed by themself when needed.
+Custom metadata API Name will be meta_data_Name__mdt
+Unlike hardcoded values, Custom Metadata allows administrators to modify configuration records without changing Apex code.
+Instead of modifying Apex whenever a business rule changes, we can maintain configurable values through Custom Metadata records
+Custom Metadata Types (__mdt) stand distinction (Apart from org data) because their records are treated as deployable metadata, Not as org data.
+<ins> Use Cases:</ins>
+
+1. Business Rule Configuration: Maintain thresholds, limits, or business-specific settings.
+2. Feature Toggles: Enable or disable application features through configuration.
+3. Dynamic Record Processing: Determine how records should be processed based on configured values.
+4. Environment-Specific Settings: Maintain different configurations across environments.
+5. Reusable Apex Logic: Allow the same Apex implementation to work with different configuration values.
+
+<ins>How Custom Metadata Works</ins>
+1. Create a Custom Metadata Type.
+2. Define fields to store configuration values.
+3. Create Custom Metadata records.
+4. Retrieve configuration values using Apex.
+5. Apply those values dynamically in business logic.
+6. Modify configuration records when business requirements change, without updating Apex code.
+
+- Custom Metadata is configuration-driven, but not necessarily client-editable at runtime.
+- Administrators can update configuration records through Salesforce Setup.
+- Apex can read those values dynamically.
+- Standard Apex DML cannot directly insert or update Custom Metadata records.
+- Updating Custom Metadata does not automatically mean every end user can modify the configuration.
+
+<b>Q: Why is the Default record a better place for this number than a Custom Setting or a constant in the class?
+Hint: think about deployments from a test org to production.</b>
+Ans: Default record in Custom Metadata Type (CMDT) is a better choice primarily because both the configuration and its value can be deployed together from a sandbox to production.
+Custom Metadata Types support configuration-driven development. Unlike Custom Settings, whose records generally require separate migration, Custom Metadata records can be deployed alongside application metadata. Unlike Apex constants, their values can be changed without modifying or redeploying Apex code.
+
+---
+## Day 18: ????????????????
+
 
 
 
