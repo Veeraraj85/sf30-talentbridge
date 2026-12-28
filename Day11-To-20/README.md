@@ -96,7 +96,7 @@ Important: 75% coverage alone doesn't guarantee that the code works correctly.
 
 *Key Apex Test Class Components*
 
-<img width="431" height="113" alt="image" src="https://github.com/user-attachments/assets/120e228a-5071-441e-b19f-d1b86f078e42" />
+<img width="556" height="212" alt="image" src="https://github.com/user-attachments/assets/746e47a0-e492-4de2-84ab-879af3a7391f" />
 
 ---
 ## Day 14:Apex code to handle single record and Bulkification.
