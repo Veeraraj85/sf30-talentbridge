@@ -140,3 +140,46 @@ Apex Managed Sharing provides programmatic record-level access when standard sha
 -  <b>Inherited sharing: Inherits the sharing context of the calling code, with defined behavior for entry points.</b>
 ---
 ## Day 16:Excecption Handling with Error Log
+<ins> Exception Handling</ins>: 
+Exception handling is a mechanism used to identify and manage errors that occur during Apex execution.
+Instead of allowing an unexpected error to interrupt execution without technical explanation to user, we can catch the exception and take appropriate action and send clear message why it failed in busines/application aspect to the user.
+We can maintain a custom object say Error Log to catch the red technical error with TRY-Catch-Finally Blocks in the code.
+
+1. try Block
+- Contains code that might throw an exception.
+- If an exception occurs, execution transfers to a matching catch block.
+2. catch Block
+- Handles exceptions thrown inside the try block.
+- Helps developers identify and troubleshoot errors.
+- Multiple catch blocks can handle different exception types.
+3. finally Block
+- Executes after the try/catch processing.
+- Runs whether an exception occurs or not.
+- Useful for common cleanup operations.
+<b>Common Apex Exceptions:</b>
+<img width="547" height="203" alt="image" src="https://github.com/user-attachments/assets/bac0213c-8a75-435d-b4c2-114708f096d6" />
+
+<ins>Important Apex Methods</ins>
+- getMessage(): Returns the exception message.
+- getTypeName(): Returns the exception type.
+- getLineNumber(): Returns the line where the exception occurred.
+- getStackTraceString(): Returns the exception stack trace.
+Followed Apex Exception handling architecure with
+- ApplicationException (Apex class)
+- Logger (Apex class)
+ - StageService (Apex class)
+- Error_Log__c (Custom Object)
+Refer: 
+https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZloLN
+https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZloOb
+https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZloMz
+
+<b>Q:Why is Logger declared without sharing? And why does the log survive here, when it would not if the exception were thrown again after logging? Two lines.?</b>
+Ans: 
+1. without sharing allows Logger to bypass record-level sharing rules, helping it create error logs regardless of the calling user's record access. It does not bypass CRUD/FLS automatically.
+2. The log survives because the exception is handled and the transaction completes successfully. If the exception is rethrown and remains unhandled, Salesforce rolls back the entire transaction, including the inserted Error_Log__c record.
+
+
+
+
+
