@@ -132,7 +132,6 @@ Further Records can be shared manually/automation process with Apex class by set
 <ins>Apex Managed Sharing</ins>
 Apex Managed Sharing provides programmatic record-level access when standard sharing rules cannot meet complex business requirements
 ## Lesson learned
-
 - Job_Opening__Share: Sharing object for Job Opening records.
 - ParentId: ID of the Job Opening being shared.
 - UserOrGroupId: User or group receiving access.
@@ -141,9 +140,9 @@ Apex Managed Sharing provides programmatic record-level access when standard sha
 - Apex Sharing Reason: Identifies why access was granted,Supports programmatic sharing,Preserves Apex-managed sharing records during ownership changes.
 - sharing records using Job_Opening__Share.
 - Insert sharing records using Database.insert(shares, false).
-  ### with sharing: Enforces record-level sharing rules for the running user.
-  ### without sharing: Executes without enforcing record-level sharing rules.
-  ### inherited sharing: Inherits the sharing context of the calling code, with defined behavior for entry points.
+  <b>With sharing: Enforces record-level sharing rules for the running user.
+   Without sharing: Executes without enforcing record-level sharing rules.
+   Inherited sharing: Inherits the sharing context of the calling code, with defined behavior for entry points.</b>
 
 
 
