@@ -112,7 +112,8 @@ To make the code work efficiently efficiently in a single transaction by using c
 4.SOQL/DML Outside Loops	-> A key bulkification best practice.
 5.Bulk Testing	-> Testing Apex with large record batches, typically 200 records.
 6.Apex Trigger Refactoring	-> Improving existing trigger code to make it efficient and maintainable.
-## Q: What is Apex Bulkification?
+
+Q: What is Apex Bulkification?
 Ans: Apex Bulkification is the practice of designing Apex code to process multiple Salesforce records efficiently in a single transaction by using collections, minimizing SOQL queries, and performing DML operations outside loops.
 ---
 ## Day 15: Apex Managed Sharing | Salesforce Record-Level Security
@@ -134,14 +135,8 @@ Apex Managed Sharing provides programmatic record-level access when standard sha
 - Apex Sharing Reason: Identifies why access was granted,Supports programmatic sharing,Preserves Apex-managed sharing records during ownership changes.
 - sharing records using Job_Opening__Share.
 - Insert sharing records using Database.insert(shares, false).
-  <b>With sharing: Enforces record-level sharing rules for the running user.
-   Without sharing: Executes without enforcing record-level sharing rules.
-   Inherited sharing: Inherits the sharing context of the calling code, with defined behavior for entry points.</b>
-
-
-
-
-
-
+-  <b>With sharing: Enforces record-level sharing rules for the running user.</b>
+-  <b>Without sharing: Executes without enforcing record-level sharing rules.</b>
+-  <b>Inherited sharing: Inherits the sharing context of the calling code, with defined behavior for entry points.</b>
 ---
 ## Day 16:Excecption Handling with Error Log
