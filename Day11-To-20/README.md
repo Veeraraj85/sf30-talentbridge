@@ -104,4 +104,51 @@ System.assertEquals()	-> Compares actual and expected results.
 System.assert()	-> Verifies whether a condition is true.
 SeeAllData=false	-> Keeps tests isolated from existing organization data by default.
 
+---
+## Day 14:Apex code to handle single record and Bulkification.
+Simplified SOQL query and DML operation in Apex - Not recommended.
+<img width="1243" height="290" alt="image" src="https://github.com/user-attachments/assets/6951e6d3-f45c-47d4-8662-69c40fff80ba" />
+The above code does not work in bulk jobs, Rather it would fail.
+To make the code work efficiently efficiently in a single transaction by using collections, minimizing SOQL queries, and performing DML operations outside loops, we follow Bulkification as below.
+<img width="1248" height="260" alt="image" src="https://github.com/user-attachments/assets/64c81ca3-3666-4b19-94e5-fcaa19eeeaff" />
 
+1.Apex Bulkification	-> Writing Apex code to efficiently process multiple records in a single transaction.
+2.Bulk-Safe Trigger	-> A trigger designed to handle multiple records without exceeding governor limits.
+3.Governor Limit Optimization	-> Reducing SOQL queries and DML operations to stay within Salesforce limits.
+4.SOQL/DML Outside Loops	-> A key bulkification best practice.
+5.Bulk Testing	-> Testing Apex with large record batches, typically 200 records.
+6.Apex Trigger Refactoring	-> Improving existing trigger code to make it efficient and maintainable.
+# Q: What is Apex Bulkification?
+Ans: Apex Bulkification is the practice of designing Apex code to process multiple Salesforce records efficiently in a single transaction by using collections, minimizing SOQL queries, and performing DML operations outside loops.
+---
+## Day 15: Apex Managed Sharing | Salesforce Record-Level Security
+Based on how the OWD (Organization-Wide Defaults) is set for each object record level Access(Private/Public Read/Write/Public Read Only/	Public Full Access/Public Read/Write/Transfer/Controlled by Parent) under the Sharing Setting, SF sets the level of visibility and usage of the records of those objects.
+Further Records can be shared manually/automation process with Apex class by setting the 'Apex Sharing Reason'.
+<ins>Organization-Wide Defaults (OWD)</ins>
+- OWD defines the baseline record access for users.
+- Setting OWD to Private restricts access to records unless access is granted through ownership, role hierarchy, or sharing mechanisms.
+- Configured Job_Opening__c with Private access.
+- Application__c inherits sharing from its parent through Controlled by Parent
+<ins>Apex Managed Sharing</ins>
+Apex Managed Sharing provides programmatic record-level access when standard sharing rules cannot meet complex business requirements
+# Lesson learned
+
+- Job_Opening__Share: Sharing object for Job Opening records.
+- ParentId: ID of the Job Opening being shared.
+- UserOrGroupId: User or group receiving access.
+- AccessLevel: Permission granted, such as Read or Edit.
+- RowCause: Identifies the reason for sharing.
+- Apex Sharing Reason: Identifies why access was granted,Supports programmatic sharing,Preserves Apex-managed sharing records during ownership changes.
+- sharing records using Job_Opening__Share.
+- Insert sharing records using Database.insert(shares, false).
+  # with sharing: Enforces record-level sharing rules for the running user.
+  # without sharing: Executes without enforcing record-level sharing rules.
+  # inherited sharing: Inherits the sharing context of the calling code, with defined behavior for entry points.
+
+
+
+
+
+
+---
+## Day 16:Excecption Handling with Error Log
