@@ -211,6 +211,9 @@ Custom Metadata Types (__mdt) stand distinction (Apart from org data) because th
 - Standard Apex DML cannot directly insert or update Custom Metadata records.
 - Updating Custom Metadata does not automatically mean every end user can modify the configuration.
 
+Reference: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/setup/build/viewApexClass.apexp?id=01pNS00000ZkQTB
+limitActiveApplications(List<Application__c> incoming) method invoked by ApplicationTrigger.
+
 <b>Q: Why is the Default record a better place for this number than a Custom Setting or a constant in the class?
 Hint: think about deployments from a test org to production.</b>
 
