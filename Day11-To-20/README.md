@@ -118,7 +118,7 @@ To make the code work efficiently efficiently in a single transaction by using c
 4.SOQL/DML Outside Loops	-> A key bulkification best practice.
 5.Bulk Testing	-> Testing Apex with large record batches, typically 200 records.
 6.Apex Trigger Refactoring	-> Improving existing trigger code to make it efficient and maintainable.
-# Q: What is Apex Bulkification?
+## Q: What is Apex Bulkification?
 Ans: Apex Bulkification is the practice of designing Apex code to process multiple Salesforce records efficiently in a single transaction by using collections, minimizing SOQL queries, and performing DML operations outside loops.
 ---
 ## Day 15: Apex Managed Sharing | Salesforce Record-Level Security
@@ -131,7 +131,7 @@ Further Records can be shared manually/automation process with Apex class by set
 - Application__c inherits sharing from its parent through Controlled by Parent
 <ins>Apex Managed Sharing</ins>
 Apex Managed Sharing provides programmatic record-level access when standard sharing rules cannot meet complex business requirements
-# Lesson learned
+## Lesson learned
 
 - Job_Opening__Share: Sharing object for Job Opening records.
 - ParentId: ID of the Job Opening being shared.
@@ -141,9 +141,9 @@ Apex Managed Sharing provides programmatic record-level access when standard sha
 - Apex Sharing Reason: Identifies why access was granted,Supports programmatic sharing,Preserves Apex-managed sharing records during ownership changes.
 - sharing records using Job_Opening__Share.
 - Insert sharing records using Database.insert(shares, false).
-  # with sharing: Enforces record-level sharing rules for the running user.
-  # without sharing: Executes without enforcing record-level sharing rules.
-  # inherited sharing: Inherits the sharing context of the calling code, with defined behavior for entry points.
+  ### with sharing: Enforces record-level sharing rules for the running user.
+  ### without sharing: Executes without enforcing record-level sharing rules.
+  ### inherited sharing: Inherits the sharing context of the calling code, with defined behavior for entry points.
 
 
 
