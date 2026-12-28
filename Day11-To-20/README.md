@@ -112,9 +112,9 @@ To make the code work efficiently efficiently in a single transaction by using c
 4.SOQL/DML Outside Loops	-> A key bulkification best practice.
 5.Bulk Testing	-> Testing Apex with large record batches, typically 200 records.
 6.Apex Trigger Refactoring	-> Improving existing trigger code to make it efficient and maintainable.
-
-Q: What is Apex Bulkification?
+<b>Q: What is Apex Bulkification?</b>
 Ans: Apex Bulkification is the practice of designing Apex code to process multiple Salesforce records efficiently in a single transaction by using collections, minimizing SOQL queries, and performing DML operations outside loops.
+
 ---
 ## Day 15: Apex Managed Sharing | Salesforce Record-Level Security
 Based on how the OWD (Organization-Wide Defaults) is set for each object record level Access(Private/Public Read/Write/Public Read Only/	Public Full Access/Public Read/Write/Transfer/Controlled by Parent) under the Sharing Setting, SF sets the level of visibility and usage of the records of those objects.
@@ -179,7 +179,8 @@ Ans:
 1. without sharing allows Logger to bypass record-level sharing rules, helping it create error logs regardless of the calling user's record access. It does not bypass CRUD/FLS automatically.
 2. The log survives because the exception is handled and the transaction completes successfully. If the exception is rethrown and remains unhandled, Salesforce rolls back the entire transaction, including the inserted Error_Log__c record.
 
-
+---
+## Day 17: Client updating the settings (Custom metadata)
 
 
 
