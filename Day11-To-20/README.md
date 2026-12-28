@@ -175,6 +175,7 @@ https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZloOb
 https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZloMz
 
 <b>Q:Why is Logger declared without sharing? And why does the log survive here, when it would not if the exception were thrown again after logging? Two lines.?</b>
+
 Ans: 
 1. without sharing allows Logger to bypass record-level sharing rules, helping it create error logs regardless of the calling user's record access. It does not bypass CRUD/FLS automatically.
 2. The log survives because the exception is handled and the transaction completes successfully. If the exception is rethrown and remains unhandled, Salesforce rolls back the entire transaction, including the inserted Error_Log__c record.
@@ -212,6 +213,7 @@ Custom Metadata Types (__mdt) stand distinction (Apart from org data) because th
 
 <b>Q: Why is the Default record a better place for this number than a Custom Setting or a constant in the class?
 Hint: think about deployments from a test org to production.</b>
+
 Ans: Default record in Custom Metadata Type (CMDT) is a better choice primarily because both the configuration and its value can be deployed together from a sandbox to production.
 Custom Metadata Types support configuration-driven development. Unlike Custom Settings, whose records generally require separate migration, Custom Metadata records can be deployed alongside application metadata. Unlike Apex constants, their values can be changed without modifying or redeploying Apex code.
 
