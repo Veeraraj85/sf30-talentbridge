@@ -236,6 +236,7 @@ The original transaction doesn't need to wait for the job to finish.
 Asynchronous execution can be done by implementing Queueable / Batchable interface.
 NOTE: Queueable Apex is not automatically faster. Its primary advantage is moving work into a separate asynchronous transaction with its own governor limits.
 <ins>Queueable Apex class structure:</ins>
+
 <img width="589" height="194" alt="image" src="https://github.com/user-attachments/assets/76efec3e-8e3a-4616-902a-a89446c0ac1c" />
 
 TestQ Queueable class implements 2 interfaces Queueable, Finalizer.
@@ -250,6 +251,24 @@ This class implements both interfaces, so it must provide their respective execu
       . this refers to the current object instance.
  - "execute(QueueableContext context)" executes FIRST
  - "execute(FinalizerContext context)" executes after the parent Queueable job finishes.
+
+Reference: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZnOUrYAN
+https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01qNS00000gbzKT
+<img width="952" height="281" alt="image" src="https://github.com/user-attachments/assets/990a3d6f-2893-4493-9ed2-f4a8032bf49f" />
+
+<b>Q:Why does the trigger run only after insert, not after update? </b>
+Ans: 
+<img width="622" height="74" alt="image" src="https://github.com/user-attachments/assets/fc550e50-aa5b-4b6d-a68a-410e68beaec9" />
+In the above trigger only after insert scenario works because no after update mentioned.
+Because it initiates candidate scoring when a new Candidate is created while avoiding repeated Queueable submissions caused by the Queueable's own update operation.
+
+<b>Q:What would happen if the job’s own update people fired the trigger again? </b>
+Ans: The trigger could enqueue another Queueable, creating recursive asynchronous execution. We prevent this by checking whether scoring-related fields actually changed before enqueueing another job.
+<b>Q:Write a test that proves the score: enqueue between Test.startTest() and Test.stopTest().</b>
+<b>Why use Test.startTest() and Test.stopTest()?</b>
+Ans: 
+They allow us to test asynchronous Apex execution. Queueable jobs submitted between these methods are executed synchronously for testing when Test.stopTest() is called, enabling assertions against the updated Candidate records.
+
 
 
 
