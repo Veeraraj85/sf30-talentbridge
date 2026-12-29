@@ -221,7 +221,40 @@ Ans: Default record in Custom Metadata Type (CMDT) is a better choice primarily 
 Custom Metadata Types support configuration-driven development. Unlike Custom Settings, whose records generally require separate migration, Custom Metadata records can be deployed alongside application metadata. Unlike Apex constants, their values can be changed without modifying or redeploying Apex code.
 
 ---
-## Day 18: ????????????????
+## Day 18: Asynchronous Processing using Queueable Apex
+in Salesforce Execution can be categorized into 2 types 1) Synchronous execution and 2) ASynchronous execution.
+Normally, when you execute Apex code, Salesforce processes it synchronously.
+<ins>Synchronous execution:</ins>
+You execute Apex.
+Salesforce processes the code immediately.
+The calling process waits for execution to finish.
+<ins>Asynchronous execution using Queueable interface / Batchable interface:</ins>
+You submit a job to Salesforce.
+Salesforce places the job in a queue.
+Salesforce executes the job asynchronously when processing resources are available.
+The original transaction doesn't need to wait for the job to finish.
+Asynchronous execution can be done by implementing Queueable / Batchable interface.
+NOTE: Queueable Apex is not automatically faster. Its primary advantage is moving work into a separate asynchronous transaction with its own governor limits.
+<ins>Queueable Apex class structure:</ins>
+<img width="589" height="194" alt="image" src="https://github.com/user-attachments/assets/76efec3e-8e3a-4616-902a-a89446c0ac1c" />
+
+TestQ Queueable class implements 2 interfaces Queueable, Finalizer.
+Queueable - Enables asynchronous Queueable execution.
+Finalizer - Enables a callback after the Queueable job finishes.
+An interface defines methods that the implementing class must provide and define.
+This class implements both interfaces, so it must provide their respective execute() methods.
+ - QueueableContext: Provides information about the Queueable execution, including its job ID.
+ - context: Variable holding that information.
+ - System.attachFinalizer(this) -> "After this Queueable job completes, execute the Finalizer associated with this object."
+      . System.attachFinalizer() registers the Finalizer.
+      . this refers to the current object instance.
+ - "execute(QueueableContext context)" executes FIRST
+ - "execute(FinalizerContext context)" executes after the parent Queueable job finishes.
+
+
+
+
+
 
 
 
