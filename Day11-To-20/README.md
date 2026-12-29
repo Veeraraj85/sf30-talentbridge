@@ -171,8 +171,11 @@ Followed Apex Exception handling architecure with
 - Error_Log__c (Custom Object)
 Refer: 
 https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZloLN
+
 https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZloOb
+
 https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZloMz
+
 
 <b>Q:Why is Logger declared without sharing? And why does the log survive here, when it would not if the exception were thrown again after logging? Two lines.?</b>
 
@@ -212,6 +215,7 @@ Custom Metadata Types (__mdt) stand distinction (Apart from org data) because th
 - Updating Custom Metadata does not automatically mean every end user can modify the configuration.
 
 Reference: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/setup/build/viewApexClass.apexp?id=01pNS00000ZkQTB
+
 limitActiveApplications(List<Application__c> incoming) method invoked by ApplicationTrigger.
 
 <b>Q: Why is the Default record a better place for this number than a Custom Setting or a constant in the class?
