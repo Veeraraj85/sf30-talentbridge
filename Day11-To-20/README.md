@@ -278,6 +278,59 @@ Ans: The trigger could enqueue another Queueable, creating recursive asynchronou
 <b>Why use Test.startTest() and Test.stopTest()?</b><br>
 Ans: 
 They allow us to test asynchronous Apex execution. Queueable jobs submitted between these methods are executed synchronously for testing when Test.stopTest() is called, enabling assertions against the updated Candidate records.
+<br>
+---
+## Day 19: Asynchronous Processing using Batchable and schedulable interface.
+To process large volume of records asynchronously SF provides Batch Apex class<br>
+To process an Apex class at a specific time SF provides Scheduled Apex class<br>
+<b>Batch Apex</b> is an asynchronous processing mechanism used to handle large volumes of Salesforce records without processing everything in a single transaction.
+Key Points:
+Implements the Database.Batchable<SObject> interface.
+Processes records in smaller groups called batches.
+Each batch executes as a separate transaction with its own governor limits.
+The default batch size is 200 records.
+A batch query can retrieve up to 50 million records using Database.QueryLocator.
+Batch Apex Methods
+start()	-> Identifies records to process
+execute()	-> Processes each batch of records
+finish()	-> Executes after all batches complete
+Batch Apex Syntax:
+<img width="623" height="237" alt="image" src="https://github.com/user-attachments/assets/9010bbc1-99ed-46bd-924b-256c73c09c0c" />
+
+How to execute Batch Apex:<br>
+Database.executeBatch(new CandidateBatch(), 200);
+
+<b>Scheduled Apex</b> allows Salesforce to execute Apex classes automatically at specified dates and times.
+Key Points:
+Implements the Schedulable interface.
+Uses the execute(SchedulableContext sc) method.
+Can schedule Batch Apex execution.
+Uses a CRON expression to define the execution schedule.
+Schedule Apex Syntax:
+<img width="443" height="87" alt="image" src="https://github.com/user-attachments/assets/b1caae10-e475-43aa-a87d-bf2a9fee48c7" />
+
+How to execute Schedule Apex:<br>
+String cronExp = '0 0 2 * * ?';
+System.schedule('Daily Candidate Batch', cronExp,  new CandidateBatchScheduler());
+
+<img width="470" height="256" alt="image" src="https://github.com/user-attachments/assets/41f6c1c2-e6ed-4c12-8a03-5df094d9c54f" />
+
+Comparision of Batch, Schedule, Queueuable<br>
+<img width="648" height="275" alt="image" src="https://github.com/user-attachments/assets/4460cef8-9f9e-4936-879c-b8069ba24286" />
+
+Quick Understanding
+Batch Apex: Use when processing thousands or millions of Salesforce records.
+Scheduled Apex: Use when Apex needs to run automatically at a specific time.
+Queueable Apex: Use for asynchronous processing that doesn't require splitting a large dataset into batches.
+Scheduled Apex controls when code runs, while Batch Apex and Queueable Apex primarily control how work is processed.
+
+Important Governor Limits
+Batch Apex supports up to 50 million records through Database.QueryLocator.
+Maximum batch size is 2,000 records.
+Default batch size is 200 records.
+Up to 5 batch jobs can be queued or actively processing concurrently.
+Scheduled Apex supports up to 100 scheduled Apex jobs at a time.
+In Day 19 task Is_Stale__C field checkbox field on Application object will be updated to true once the Batch Apex is run at the specified time of scheduler class/
 
 
 
