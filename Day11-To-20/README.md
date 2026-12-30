@@ -42,11 +42,14 @@ NOTE:
 ✅ Update supports Before and After.
 ✅ Delete supports Before and After.
 ✅ Undelete supports After only.
+
 <b> Q: Can we write multiple Triggers on an Object?</b>
 Ans: Salesforce allows multiple triggers on the same object. However, when multiple triggers exist for the same object and event, Salesforce does not guarantee their execution order.You cannot rely on which trigger executes first.
 Therefore, a common Salesforce best practice is One Trigger Per Object + One Handler Framework which helps developers control the sequence of business operations.
+
 <b> Q: Why no Before Undelete?</b>
-Ans: Salesforce only provides after undelete because the record is restored before the undelete trigger executes
+Ans: Salesforce only provides after undelete because the record is restored before the undelete trigger executes.
+
 <b> Q: Why does the trigger hold no logic itself, only calls to the handlerclass?</b>
 Ans:Salesforce does not prohibit writing business logic directly inside a trigger. Using a handler class is a software design best practice. The trigger and handler execute within the same transaction.
 In a Trigger Handler Framework, we typically keep the trigger lightweight and move the business logic into a separate Apex handler class due to 
@@ -112,6 +115,7 @@ To make the code work efficiently efficiently in a single transaction by using c
 4.SOQL/DML Outside Loops	-> A key bulkification best practice.
 5.Bulk Testing	-> Testing Apex with large record batches, typically 200 records.
 6.Apex Trigger Refactoring	-> Improving existing trigger code to make it efficient and maintainable.
+
 <b>Q: What is Apex Bulkification?</b>
 Ans: Apex Bulkification is the practice of designing Apex code to process multiple Salesforce records efficiently in a single transaction by using collections, minimizing SOQL queries, and performing DML operations outside loops.
 
