@@ -11,7 +11,7 @@ sf30-talentbridge for 30 Days Challenge.
 - How to write bulkified Apex code.
 - How to monitor governor limits using the Limits class.
 - 150 records insertion and Tried with SOQL 101 Error and corrected the code.
-## Q: Rewrite the bad code a second way: collect the candidate Ids in a Set, run one query into a Map<Id, Candidate__c>, then loop. When would you need this SET + MAP version instead of the relationship query?
+<b> Q: Rewrite the bad code a second way: collect the candidate Ids in a Set, run one query into a Map<Id, Candidate__c>, then loop. When would you need this SET + MAP version instead of the relationship query?</b>
 Ans: Refer: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZlFc9
 Use a relationship query when you simply need to retrieve fields from related records.
 Use Set + Map when you need to:
@@ -42,12 +42,12 @@ NOTE:
 ✅ Update supports Before and After.
 ✅ Delete supports Before and After.
 ✅ Undelete supports After only.
-## Q: Can we write multiple Triggers on an Object?
+<b> Q: Can we write multiple Triggers on an Object?</b>
 Ans: Salesforce allows multiple triggers on the same object. However, when multiple triggers exist for the same object and event, Salesforce does not guarantee their execution order.You cannot rely on which trigger executes first.
 Therefore, a common Salesforce best practice is One Trigger Per Object + One Handler Framework which helps developers control the sequence of business operations.
-## Q: Why no Before Undelete?
+<b> Q: Why no Before Undelete?</b>
 Ans: Salesforce only provides after undelete because the record is restored before the undelete trigger executes
-## Q: Why does the trigger hold no logic itself, only calls to the handlerclass?
+<b> Q: Why does the trigger hold no logic itself, only calls to the handlerclass?</b>
 Ans:Salesforce does not prohibit writing business logic directly inside a trigger. Using a handler class is a software design best practice. The trigger and handler execute within the same transaction.
 In a Trigger Handler Framework, we typically keep the trigger lightweight and move the business logic into a separate Apex handler class due to 
 1. Separation of Concerns	- Trigger identifies WHEN to execute; handler determines WHAT to execute.
