@@ -10,8 +10,8 @@ sf30-talentbridge for 30 Days Challenge.
 - Important Governor Limits
 - How to write bulkified Apex code.
 - How to monitor governor limits using the Limits class.
-- 150 records insertion and Tried with SOQL 101 Error and corrected the code.
-<b> Q: Rewrite the bad code a second way: collect the candidate Ids in a Set, run one query into a Map<Id, Candidate__c>, then loop. When would you need this SET + MAP version instead of the relationship query?</b>
+- 150 records insertion and Tried with SOQL 101 Error and corrected the code.<br>
+<br><b> Q: Rewrite the bad code a second way: collect the candidate Ids in a Set, run one query into a Map<Id, Candidate__c>, then loop. When would you need this SET + MAP version instead of the relationship query?</b><br>
 Ans: Refer: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZlFc9
 Use a relationship query when you simply need to retrieve fields from related records.
 Use Set + Map when you need to:
@@ -28,12 +28,12 @@ Set + Map = Organize and process related records efficiently.
 **Trigger Events and action:**
 <img width="1158" height="826" alt="image" src="https://github.com/user-attachments/assets/0525487c-3d7b-4bf7-8358-5728b978ed6d" />
 Trigger Event: Determines when the trigger executes.
-Trigger Action: Determines what your Apex code does when the trigger executes.
-  ##BEFORE Trigger
+Trigger Action: Determines what your Apex code does when the trigger executes.<br>
+ ## BEFORE Trigger
 Executes before the record is saved to the database.
 Typically used to validate or modify the record being saved.
-You can directly modify fields using Trigger.new without an additional DML statement.
-  ##AFTER Trigger
+You can directly modify fields using Trigger.new without an additional DML statement.<br>
+ ## AFTER Trigger
 Executes after the record has been saved, but before the transaction commits.
 Typically used when you need the saved record's ID or want to create/update related records.
 Records in Trigger.new are read-only in after triggers.
@@ -69,33 +69,33 @@ In a Trigger Handler Framework, we typically keep the trigger lightweight and mo
 
 ---
 ## Day 13:TEST Classes
-An Apex Test Class is used to verify that Apex code works correctly, produces expected results, and doesn't break existing functionality when changes are introduced.
-Apex Test Classes are not just for achieving 75% code coverage. Their primary purpose is to validate business logic, prevent regression issues, and ensure reliable Salesforce deployments.
-1. Validate Apex Code
-. Verify that Apex classes, triggers, and methods work as expected.
-. Check whether business logic produces correct results.
-. Identify errors before deploying code to production.
-2. Meet Salesforce Code Coverage Requirements
-. Salesforce requires at least 75% overall Apex code coverage for production deployments.
-. All Apex triggers must have some test coverage.
-. Test classes help meet these requirements by executing Apex code during testing.
-Important: 75% coverage alone doesn't guarantee that the code works correctly.
-3. Prevent Regression Issues
-. Ensure new code changes don't break existing functionality.
-. Detect unexpected behavior after modifying Apex classes or triggers.
-. Support safer Salesforce releases.
-4. Test Positive and Negative Scenarios
-. Positive Testing: Verify that code works with valid inputs.
-. Negative Testing: Verify that code handles invalid inputs correctly.
-. Bulk Testing: Verify that code handles multiple records efficiently.
-5. Test Without Affecting Actual Data
-. Test classes generally create their own test records.
-. Salesforce rolls back test data changes after execution.
-. This prevents test execution from permanently modifying business records.
-6. Validate Governor Limit Handling
-. Test classes help identify issues related to Salesforce governor limits.
-. Test.startTest() and Test.stopTest() provide a separate set of governor limits for the code being tested.
-. Help verify bulk-processing behavior.
+An Apex Test Class is used to verify that Apex code works correctly, produces expected results, and doesn't break existing functionality when changes are introduced.<br>
+Apex Test Classes are not just for achieving 75% code coverage. Their primary purpose is to validate business logic, prevent regression issues, and ensure reliable Salesforce deployments.<br>
+1. Validate Apex Code<br>
+. Verify that Apex classes, triggers, and methods work as expected.<br>
+. Check whether business logic produces correct results.<br>
+. Identify errors before deploying code to production.<br>
+2. Meet Salesforce Code Coverage Requirements<br>
+. Salesforce requires at least 75% overall Apex code coverage for production deployments.<br>
+. All Apex triggers must have some test coverage.<br>
+. Test classes help meet these requirements by executing Apex code during testing.<br>
+Important: 75% coverage alone doesn't guarantee that the code works correctly.<br>
+3. Prevent Regression Issues<br>
+. Ensure new code changes don't break existing functionality.<br>
+. Detect unexpected behavior after modifying Apex classes or triggers.<br>
+. Support safer Salesforce releases.<br>
+4. Test Positive and Negative Scenarios<br>
+. Positive Testing: Verify that code works with valid inputs.<br>
+. Negative Testing: Verify that code handles invalid inputs correctly.<br>
+. Bulk Testing: Verify that code handles multiple records efficiently.<br>
+5. Test Without Affecting Actual Data<br>
+. Test classes generally create their own test records.<br>
+. Salesforce rolls back test data changes after execution.<br>
+. This prevents test execution from permanently modifying business records.<br>
+6. Validate Governor Limit Handling<br>
+. Test classes help identify issues related to Salesforce governor limits.<br>
+. Test.startTest() and Test.stopTest() provide a separate set of governor limits for the code being tested.<br>
+. Help verify bulk-processing behavior.<br>
 
 *Key Apex Test Class Components*
 
@@ -108,21 +108,21 @@ Simplified SOQL query and DML operation in Apex - Not recommended.
 The above code does not work in bulk jobs, Rather it would fail.
 To make the code work efficiently efficiently in a single transaction by using collections, minimizing SOQL queries, and performing DML operations outside loops, we follow Bulkification as below.
 <img width="1248" height="260" alt="image" src="https://github.com/user-attachments/assets/64c81ca3-3666-4b19-94e5-fcaa19eeeaff" />
+<br>
+1.Apex Bulkification	-> Writing Apex code to efficiently process multiple records in a single transaction.<br>
+2.Bulk-Safe Trigger	-> A trigger designed to handle multiple records without exceeding governor limits.<br>
+3.Governor Limit Optimization	-> Reducing SOQL queries and DML operations to stay within Salesforce limits.<br>
+4.SOQL/DML Outside Loops	-> A key bulkification best practice.<br>
+5.Bulk Testing	-> Testing Apex with large record batches, typically 200 records.<br>
+6.Apex Trigger Refactoring	-> Improving existing trigger code to make it efficient and maintainable.<br>
 
-1.Apex Bulkification	-> Writing Apex code to efficiently process multiple records in a single transaction.
-2.Bulk-Safe Trigger	-> A trigger designed to handle multiple records without exceeding governor limits.
-3.Governor Limit Optimization	-> Reducing SOQL queries and DML operations to stay within Salesforce limits.
-4.SOQL/DML Outside Loops	-> A key bulkification best practice.
-5.Bulk Testing	-> Testing Apex with large record batches, typically 200 records.
-6.Apex Trigger Refactoring	-> Improving existing trigger code to make it efficient and maintainable.
-
-<b>Q: What is Apex Bulkification?</b>
+<b>Q: What is Apex Bulkification?</b><br>
 Ans: Apex Bulkification is the practice of designing Apex code to process multiple Salesforce records efficiently in a single transaction by using collections, minimizing SOQL queries, and performing DML operations outside loops.
 
 ---
 ## Day 15: Apex Managed Sharing | Salesforce Record-Level Security
-Based on how the OWD (Organization-Wide Defaults) is set for each object record level Access(Private/Public Read/Write/Public Read Only/	Public Full Access/Public Read/Write/Transfer/Controlled by Parent) under the Sharing Setting, SF sets the level of visibility and usage of the records of those objects.
-Further Records can be shared manually/automation process with Apex class by setting the 'Apex Sharing Reason'.
+Based on how the OWD (Organization-Wide Defaults) is set for each object record level Access(Private/Public Read/Write/Public Read Only/	Public Full Access/Public Read/Write/Transfer/Controlled by Parent) under the Sharing Setting, SF sets the level of visibility and usage of the records of those objects.<br>
+Further Records can be shared manually/automation process with Apex class by setting the 'Apex Sharing Reason'.<br>
 <ins>Organization-Wide Defaults (OWD)</ins>
 - OWD defines the baseline record access for users.
 - Setting OWD to Private restricts access to records unless access is granted through ownership, role hierarchy, or sharing mechanisms.
@@ -145,10 +145,10 @@ Apex Managed Sharing provides programmatic record-level access when standard sha
 ---
 ## Day 16:Excecption Handling with Error Log
 <ins> Exception Handling</ins>: 
-Exception handling is a mechanism used to identify and manage errors that occur during Apex execution.
-Instead of allowing an unexpected error to interrupt execution without technical explanation to user, we can catch the exception and take appropriate action and send clear message why it failed in busines/application aspect to the user.
-We can maintain a custom object say Error Log to catch the red technical error with TRY-Catch-Finally Blocks in the code.
-
+Exception handling is a mechanism used to identify and manage errors that occur during Apex execution.<br>
+Instead of allowing an unexpected error to interrupt execution without technical explanation to user, we can catch the exception and take appropriate action and send clear message why it failed in busines/application aspect to the user.<br>
+We can maintain a custom object say Error Log to catch the red technical error with <b>try-Catch-Finally </b>Blocks in the code.
+<br>
 1. try Block
 - Contains code that might throw an exception.
 - If an exception occurs, execution transfers to a matching catch block.
@@ -173,18 +173,17 @@ Followed Apex Exception handling architecure with
 - Logger (Apex class)
  - StageService (Apex class)
 - Error_Log__c (Custom Object)
+<br>
 Refer: 
 https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZloLN
-
+<br>
 https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZloOb
-
+<br>
 https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZloMz
-
-
-<b>Q:Why is Logger declared without sharing? And why does the log survive here, when it would not if the exception were thrown again after logging? Two lines.?</b>
-
+<br>
+<b>Q:Why is Logger declared without sharing? And why does the log survive here, when it would not if the exception were thrown again after logging? Two lines.?</b><br>
 Ans: 
-1. without sharing allows Logger to bypass record-level sharing rules, helping it create error logs regardless of the calling user's record access. It does not bypass CRUD/FLS automatically.
+1. without sharing allows Logger to bypass record-level sharing rules, helping it create error logs regardless of the calling user's record access. It does not bypass CRUD/FLS automatically.<br>
 2. The log survives because the exception is handled and the transaction completes successfully. If the exception is rethrown and remains unhandled, Salesforce rolls back the entire transaction, including the inserted Error_Log__c record.
 
 ---
@@ -197,72 +196,74 @@ Unlike hardcoded values, Custom Metadata allows administrators to modify configu
 Instead of modifying Apex whenever a business rule changes, we can maintain configurable values through Custom Metadata records
 Custom Metadata Types (__mdt) stand distinction (Apart from org data) because their records are treated as deployable metadata, Not as org data.
 <ins> Use Cases:</ins>
-
+<br>
 1. Business Rule Configuration: Maintain thresholds, limits, or business-specific settings.
 2. Feature Toggles: Enable or disable application features through configuration.
 3. Dynamic Record Processing: Determine how records should be processed based on configured values.
 4. Environment-Specific Settings: Maintain different configurations across environments.
 5. Reusable Apex Logic: Allow the same Apex implementation to work with different configuration values.
-
+<br>
 <ins>How Custom Metadata Works</ins>
-1. Create a Custom Metadata Type.
-2. Define fields to store configuration values.
-3. Create Custom Metadata records.
-4. Retrieve configuration values using Apex.
-5. Apply those values dynamically in business logic.
-6. Modify configuration records when business requirements change, without updating Apex code.
-
+1. Create a Custom Metadata Type.<br>
+2. Define fields to store configuration values.<br>
+3. Create Custom Metadata records.<br>
+4. Retrieve configuration values using Apex.<br>
+5. Apply those values dynamically in business logic.<br>
+6. Modify configuration records when business requirements change, without updating Apex code.<br>
+<b>Noted Points</b><br>
 - Custom Metadata is configuration-driven, but not necessarily client-editable at runtime.
 - Administrators can update configuration records through Salesforce Setup.
 - Apex can read those values dynamically.
 - Standard Apex DML cannot directly insert or update Custom Metadata records.
 - Updating Custom Metadata does not automatically mean every end user can modify the configuration.
-
+<br>
 Reference: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/setup/build/viewApexClass.apexp?id=01pNS00000ZkQTB
-
+<br>
 limitActiveApplications(List<Application__c> incoming) method invoked by ApplicationTrigger.
 
 <b>Q: Why is the Default record a better place for this number than a Custom Setting or a constant in the class?
 Hint: think about deployments from a test org to production.</b>
-
+<br>
 Ans: Default record in Custom Metadata Type (CMDT) is a better choice primarily because both the configuration and its value can be deployed together from a sandbox to production.
 Custom Metadata Types support configuration-driven development. Unlike Custom Settings, whose records generally require separate migration, Custom Metadata records can be deployed alongside application metadata. Unlike Apex constants, their values can be changed without modifying or redeploying Apex code.
 
 ---
 ## Day 18: Asynchronous Processing using Queueable Apex
-in Salesforce Execution can be categorized into 2 types 1) Synchronous execution and 2) ASynchronous execution.
-Normally, when you execute Apex code, Salesforce processes it synchronously.
+in Salesforce Execution can be categorized into 2 types 1) Synchronous execution and 2) ASynchronous execution.<br>
+Normally, when you execute Apex code, Salesforce processes it synchronously.<br>
 <ins>Synchronous execution:</ins>
-You execute Apex.
-Salesforce processes the code immediately.
-The calling process waits for execution to finish.
+- You execute Apex.<br>
+- Salesforce processes the code immediately.<br>
+- The calling process waits for execution to finish.<br>
 <ins>Asynchronous execution using Queueable interface / Batchable interface:</ins>
-You submit a job to Salesforce.
-Salesforce places the job in a queue.
-Salesforce executes the job asynchronously when processing resources are available.
-The original transaction doesn't need to wait for the job to finish.
-Asynchronous execution can be done by implementing Queueable / Batchable interface.
-NOTE: Queueable Apex is not automatically faster. Its primary advantage is moving work into a separate asynchronous transaction with its own governor limits.
+- You submit a job to Salesforce.<br>
+- Salesforce places the job in a queue.<br>
+- Salesforce executes the job asynchronously when processing resources are available.<br>
+- The original transaction doesn't need to wait for the job to finish.<br>
+- Asynchronous execution can be done by implementing Queueable / Batchable interface.<br>
+NOTE: Queueable Apex is not automatically faster. Its primary advantage is moving work into a separate asynchronous transaction with its own governor limits.<br>
 <ins>Queueable Apex class structure:</ins>
-
+<br>
 <img width="589" height="194" alt="image" src="https://github.com/user-attachments/assets/76efec3e-8e3a-4616-902a-a89446c0ac1c" />
-
-TestQ Queueable class implements 2 interfaces Queueable, Finalizer.
-Queueable - Enables asynchronous Queueable execution.
-Finalizer - Enables a callback after the Queueable job finishes.
-An interface defines methods that the implementing class must provide and define.
-This class implements both interfaces, so it must provide their respective execute() methods.
- - QueueableContext: Provides information about the Queueable execution, including its job ID.
- - context: Variable holding that information.
- - System.attachFinalizer(this) -> "After this Queueable job completes, execute the Finalizer associated with this object."
-      . System.attachFinalizer() registers the Finalizer.
-      . this refers to the current object instance.
- - "execute(QueueableContext context)" executes FIRST
- - "execute(FinalizerContext context)" executes after the parent Queueable job finishes.
+<br>
+TestQ Queueable class implements 2 interfaces Queueable, Finalizer.<br>
+Queueable - Enables asynchronous Queueable execution.<br>
+Finalizer - Enables a callback after the Queueable job finishes.<br>
+<br>
+An interface defines methods that the implementing class must provide and define.<br>
+This class implements both interfaces, so it must provide their respective execute() methods.<br>
+ - QueueableContext: Provides information about the Queueable execution, including its job ID.<br>
+ - context: Variable holding that information.<br>
+ - System.attachFinalizer(this) -> "After this Queueable job completes, execute the Finalizer associated with this object."<br>
+      . System.attachFinalizer() registers the Finalizer.<br>
+      . this refers to the current object instance.<br>
+ - "execute(QueueableContext context)" executes FIRST<br>
+ - "execute(FinalizerContext context)" executes after the parent Queueable job finishes.<br>
 
 Reference: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01pNS00000ZnOUrYAN
-
+<br>
 https://iqvia119-dev-ed.trailblaze.my.salesforce.com/01qNS00000gbzKT
+<br>
 <img width="952" height="281" alt="image" src="https://github.com/user-attachments/assets/990a3d6f-2893-4493-9ed2-f4a8032bf49f" />
 
 <b>Q:Why does the trigger run only after insert, not after update? </b>
@@ -273,8 +274,8 @@ Because it initiates candidate scoring when a new Candidate is created while avo
 
 <b>Q:What would happen if the job’s own update people fired the trigger again? </b>
 Ans: The trigger could enqueue another Queueable, creating recursive asynchronous execution. We prevent this by checking whether scoring-related fields actually changed before enqueueing another job.
-<b>Q:Write a test that proves the score: enqueue between Test.startTest() and Test.stopTest().</b>
-<b>Why use Test.startTest() and Test.stopTest()?</b>
+<b>Q:Write a test that proves the score: enqueue between Test.startTest() and Test.stopTest().</b><br>
+<b>Why use Test.startTest() and Test.stopTest()?</b><br>
 Ans: 
 They allow us to test asynchronous Apex execution. Queueable jobs submitted between these methods are executed synchronously for testing when Test.stopTest() is called, enabling assertions against the updated Candidate records.
 
