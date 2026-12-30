@@ -1,7 +1,7 @@
-sf30-talentbridge sf30-talentbridge for 30 Days Challenge Need to add a line every day, and real code. from Week 4. Recruiters can then see your work, not just your posts
-SF Org used: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/
-Users: Veera@AFVibes.com , HiringMan@AFVibes.com
-Challenge reference: https://www.permiesintelli.com/2026/
+sf30-talentbridge sf30-talentbridge for 30 Days Challenge Need to add a line every day, and real code. from Week 4. Recruiters can then see your work, not just your posts<br>
+SF Org used: https://iqvia119-dev-ed.trailblaze.my.salesforce.com/ <br>
+Users: Veera@AFVibes.com , HiringMan@AFVibes.com <br>
+Challenge reference: https://www.permiesintelli.com/2026/ <br>
 Local PDF for TB: C:\Users\q1019881\OneDrive - IQVIA\Desktop\D2D_Kumar\30 Days Challenge\TalentBridge 30 Days Challenge
 ***
 Day 1-To-10:
